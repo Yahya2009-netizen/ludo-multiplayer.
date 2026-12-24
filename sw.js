@@ -1,5 +1,5 @@
 /* Ludo Multiplayer service worker: offline-first. Bump VERSION when you change any file. */
-const VERSION = 'ludo-v3';
+const VERSION = 'ludo-v4-turn';
 const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 const RUNTIME_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'unpkg.com'];
 
