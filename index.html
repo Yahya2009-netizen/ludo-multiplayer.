@@ -2172,7 +2172,20 @@ svg { display: block; }
 
 <script>
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function () { return navigator.serviceWorker.ready; })
+      .then(function () { return caches.match('./index.html', { ignoreSearch: true }); })
+      .then(function (hit) {
+        if (!hit) return;
+        var seen = false; try { seen = localStorage.getItem('ludo.offline.ok') === '1'; localStorage.setItem('ludo.offline.ok', '1'); } catch (e) { /* ignore */ }
+        if (seen) return;
+        var lang = 'ar'; try { lang = (JSON.parse(localStorage.getItem('ludo.settings.v2')) || {}).lang || 'ar'; } catch (e) { /* ignore */ }
+        var msg = { ar: 'تم حفظ اللعبة، تعمل الآن بدون إنترنت ✓', fr: 'Jeu enregistré : fonctionne hors ligne ✓', en: 'Saved: the game now works offline ✓' }[lang] || 'Saved ✓';
+        var d = document.createElement('div'); d.setAttribute('role', 'status'); d.textContent = msg;
+        d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:99999;background:#2FA34E;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:90vw;text-align:center';
+        document.body.appendChild(d); setTimeout(function () { d.remove(); }, 6000);
+      }).catch(function () {});
+  });
 }
 </script>
 </body>
